@@ -3,11 +3,14 @@
 本仓库只放「随意录」Android App 的安装包与更新清单，供 App 内「检查更新」使用。
 
 - 更新清单：`update.json`（App 默认读取 `https://raw.githubusercontent.com/Mackxin/suishoulu-releases/main/update.json`）
-- 字段：`versionCode` / `versionName` / `apkUrl`（相对清单地址）/ `notes` / `size`
+- 字段：`versionCode` / `versionName` / `apkUrl`（相对清单地址）/ `notes` / `size` / `apkSha256` / `certSha256`
 - 源码仓库：https://github.com/Mackxin/suishoulu
 
 ## 发新版本怎么做
 
-1. 改源码仓库的 `versionCode`（必须比上一个大）和 `versionName`，编译 `assembleDebug`。
-2. 把新 APK 拷到本仓库，文件名如 `suishoulu-0.6.0-debug.apk`。
-3. 改 `update.json` 的 `versionCode`、`versionName`、`apkUrl`、`notes`、`size`，提交并推送。
+1. 改源码仓库的 `versionCode`（必须比上一个大）和 `versionName`，编译 `gradle assembleRelease`（默认 arm64-v8a 正式签名）。
+2. 把新 APK 拷到本仓库，文件名如 `suishoulu-1.0.0-release.apk`。
+3. 改 `update.json` 的 `versionCode`、`versionName`、`apkUrl`、`notes`、`size`、`apkSha256`（`shasum -a 256`）、`certSha256`（`apksigner verify --print-certs`），提交并推送。
+
+> 1.0.0 起使用正式发布签名证书（SHA-256 `fe3b0c2c…f75dc`）；App 安装前会校验 APK 的 SHA-256、包名、签名证书与当前已安装应用一致。
+> 0.9.x 为 debug 签名，与 1.0.0 证书不同，需卸载旧版后全新安装。
