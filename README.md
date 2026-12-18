@@ -9,8 +9,12 @@
 ## 发新版本怎么做
 
 1. 改源码仓库的 `versionCode`（必须比上一个大）和 `versionName`，编译 `gradle assembleRelease`（默认 arm64-v8a 正式签名）。
-2. 把新 APK 拷到本仓库，文件名如 `suishoulu-1.0.0-release.apk`。
+2. 把新 APK 拷到本仓库，文件名如 `suishoulu-1.1.0-release.apk`。
 3. 改 `update.json` 的 `versionCode`、`versionName`、`apkUrl`、`notes`、`size`、`apkSha256`（`shasum -a 256`）、`certSha256`（`apksigner verify --print-certs`），提交并推送。
 
 > 1.0.0 起使用正式发布签名证书（SHA-256 `fe3b0c2c…f75dc`）；App 安装前会校验 APK 的 SHA-256、包名、签名证书与当前已安装应用一致。
 > 0.9.x 为 debug 签名，与 1.0.0 证书不同，需卸载旧版后全新安装。
+
+## 版本列表
+- 1.1.0（versionCode 14，5,277,626 字节）：隐秘拍摄、视频参数信息、编辑器实时预览、界面打磨；同 1.0.0 证书可覆盖安装。
+- 1.0.0（versionCode 13，5,243,998 字节）：首版正式签名包。
